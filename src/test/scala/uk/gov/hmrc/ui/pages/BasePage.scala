@@ -16,8 +16,9 @@
 
 package uk.gov.hmrc.ui.pages
 
-import org.openqa.selenium.{By, WebDriver}
 import org.openqa.selenium.support.ui.{ExpectedConditions, FluentWait, Wait}
+import org.openqa.selenium.{By, WebDriver}
+import org.scalactic.Prettifier.default
 import org.scalatest.Assertion
 import org.scalatest.matchers.should.Matchers
 import uk.gov.hmrc.selenium.component.PageObject
@@ -44,6 +45,7 @@ trait BasePage extends BrowserDriver with Matchers with PageObject with IdGenera
   val headerTagName: By    = By.tagName("h1")
   val bannerTitleID: By    = By.id("govuk-notification-banner-title")
   val bannerSuccessID: By  = By.cssSelector(".govuk-panel__title")
+  val valueInput: By       = By.id("value")
 
   private def fluentWait: Wait[WebDriver] = new FluentWait[WebDriver](Driver.instance)
     .withTimeout(Duration.ofSeconds(2))
@@ -61,5 +63,33 @@ trait BasePage extends BrowserDriver with Matchers with PageObject with IdGenera
     val bannerElement = driver.findElement(bannerSuccessID)
     val bannerText    = bannerElement.getText
     bannerText
+  }
+
+  def submitById(): Unit = {
+    onPage()
+    click(submitButtonId)
+  }
+
+  def select(option: String, pageUrl: String = this.pageUrl): Unit = {
+    onPage(pageUrl)
+
+    val radioId = option.trim.toLowerCase match {
+      case "yes" => yesRadioButtonId
+      case "no"  => noRadioButtonId
+      case other => throw new IllegalArgumentException(s"Invalid option: '$other'. Use 'Yes' or 'No'.")
+    }
+
+    click(radioId)
+    click(submitButtonId)
+  }
+
+  def fillValueAndContinue(value: String): Unit = {
+    fillFields((valueInput, value))
+    click(submitButtonId)
+  }
+
+  def fillFields(fieldData: (By, String)*): Unit = {
+    onPage()
+    fieldData.foreach { case (locator, value) => sendKeys(locator, value) }
   }
 }
