@@ -19,6 +19,11 @@ class MigratedUserSpec extends BaseSpec {
       EmailPage.fillValueAndContinue("tax.team@hmrc.com")
       HavePhonePage.select("Yes")
       PhonePage.fillValueAndContinue("07960185745")
+      HaveSecondContactPage.select("Yes")
+      SecondContactNamePage.fillValueAndContinue("Tax team2")
+      SecondContactEmailPage.fillValueAndContinue("tax.team2@hmrc.com")
+      SecondContactHavePhonePage.select("Yes")
+      SecondContactPhonePage.fillValueAndContinue("07960185746")
       FiManagementFEDefaultPage.checkPage()
     }
   }
