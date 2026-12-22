@@ -18,6 +18,7 @@ package uk.gov.hmrc.ui.pages
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.conf.{Enrolment, TestConfiguration}
+import uk.gov.hmrc.ui.pages.provideContactDetailsPages.ContactDetailsNeededPage
 
 object AuthLoginPage extends BasePage {
   override val pageUrl: String = TestConfiguration.url("auth-login-stub") + "/gg-sign-in"
@@ -31,6 +32,7 @@ object AuthLoginPage extends BasePage {
   private val enrolment: Enrolment                = TestConfiguration.enrolmentConfig.individual
   private val autoMatchedUserEnrolment: Enrolment = TestConfiguration.enrolmentConfig.autoMatchedUser
   private val organisationEnrolment: Enrolment    = TestConfiguration.enrolmentConfig.organisationUser
+  private val migratedUserEnrolment: Enrolment    = TestConfiguration.enrolmentConfig.migratedUser
   private val enrolmentKeyById: By                = By.id("enrolment[0].name")
   private val enrolmentIdentifierById: By         = By.id("input-0-0-name")
   private val enrolmentValueById: By              = By.id("input-0-0-value")
@@ -74,6 +76,17 @@ object AuthLoginPage extends BasePage {
     addCtPreset()
     click(authSubmitById)
     FiManagementFEDefaultPage
+  }
+
+  def loginAsMigratedUser(): ContactDetailsNeededPage.type = {
+    loadPage()
+    sendKeys(redirectionUrlById, redirectUrl)
+    selectAffinityGroup("Organisation")
+    sendKeys(enrolmentKeyById, organisationEnrolment.key)
+    sendKeys(enrolmentIdentifierById, organisationEnrolment.identifier)
+    sendKeys(enrolmentValueById, migratedUserEnrolment.value)
+    click(authSubmitById)
+    ContactDetailsNeededPage
   }
 
   def loginAsAutoMatchedUser(): FiManagementFEDefaultPage.type = {

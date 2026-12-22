@@ -31,7 +31,8 @@ object TestConfiguration {
     EnrolmentConfig(
       individual = Enrolment(key, identifier, envConfig.getString("enrolment.individualId")),
       autoMatchedUser = Enrolment(key, identifier, envConfig.getString("enrolment.autoMatchedUserId")),
-      organisationUser = Enrolment(key, identifier, envConfig.getString("enrolment.organisationId"))
+      organisationUser = Enrolment(key, identifier, envConfig.getString("enrolment.organisationId")),
+      migratedUser = Enrolment(key, identifier, envConfig.getString("enrolment.migratedUserId"))
     )
   }
 

@@ -19,7 +19,8 @@ package uk.gov.hmrc.ui.conf
 case class EnrolmentConfig(
   individual: Enrolment,
   autoMatchedUser: Enrolment,
-  organisationUser: Enrolment
+  organisationUser: Enrolment,
+  migratedUser: Enrolment
 )
 
 case class Enrolment(
