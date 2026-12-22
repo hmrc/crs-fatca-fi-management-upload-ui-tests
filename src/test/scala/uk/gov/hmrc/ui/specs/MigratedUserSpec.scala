@@ -25,7 +25,7 @@ class MigratedUserSpec extends BaseSpec {
   Feature("Migrated user journey") {
 
     Scenario("Change contact details for migrated user", FiManagementTests) {
-      Given("The user logs in as Auto Matched user")
+      Given("The user logs in as Organisation user")
       AuthLoginPage.loginAsMigratedUser()
       When("The user provides contact details")
       ContactDetailsNeededPage.submitById()
