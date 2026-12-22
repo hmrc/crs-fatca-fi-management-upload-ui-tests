@@ -1,3 +1,19 @@
+/*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package uk.gov.hmrc.ui.specs
 
 import uk.gov.hmrc.ui.pages.*
@@ -10,9 +26,8 @@ class MigratedUserSpec extends BaseSpec {
 
     Scenario("Change contact details for migrated user", FiManagementTests) {
       Given("The user logs in as Auto Matched user")
-      AuthLoginPage.loginAsOrganisationUser()
-      Then("The user continues provide contact details journey")
-      ContactDetailsNeededPage.navigateToContactDetailsNeededPage()
+      AuthLoginPage.loginAsMigratedUser()
+      When("The user provides contact details")
       ContactDetailsNeededPage.submitById()
       ReviewContactDetailsPage.select("No")
       NamePage.fillValueAndContinue("Tax team")
@@ -24,7 +39,11 @@ class MigratedUserSpec extends BaseSpec {
       SecondContactEmailPage.fillValueAndContinue("tax.team2@hmrc.com")
       SecondContactHavePhonePage.select("Yes")
       SecondContactPhonePage.fillValueAndContinue("07960185746")
-      FiManagementFEDefaultPage.checkPage()
+      And("The user submits the contact details")
+      CheckAnswersPage.submitById()
+      Then("Contact details updated page is displayed")
+      ContactDetailsUpdatedPage.clickOnLink(ContactDetailsUpdatedPage.manageYourCrsAndFatcaReportsLink)
+      ContactDetailsNeededPage.onPage()
     }
   }
 }

@@ -92,4 +92,9 @@ trait BasePage extends BrowserDriver with Matchers with PageObject with IdGenera
     onPage()
     fieldData.foreach { case (locator, value) => sendKeys(locator, value) }
   }
+
+  def clickOnLink(link: By): Unit = {
+    onPage()
+    click(link)
+  }
 }
